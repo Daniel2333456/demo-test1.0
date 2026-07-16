@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Watch - Dream Drama</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="player" class="player-body">
+<div class="video-app">
+    <video id="videoPlayer" class="vertical-video" playsinline preload="metadata"></video>
+    <div class="video-shade"></div>
+
+    <header class="video-topbar">
+        <button class="transparent-icon" id="playerBack" type="button" aria-label="Go back">←</button>
+        <strong id="topEpisodeLabel">Episode 1</strong>
+        <button class="shop-button" id="openWalletButton" type="button">Shop</button>
+    </header>
+
+    <button class="center-play" id="centerPlay" type="button" aria-label="Play video">▶</button>
+
+    <aside class="action-rail" aria-label="Video actions">
+        <button class="rail-action" id="muteButton" type="button"><span id="muteIcon">🔊</span><small>Mute</small></button>
+        <button class="rail-action" id="saveButton" type="button"><span id="saveIcon">☆</span><small>Save</small></button>
+        <button class="rail-action" id="likeButton" type="button"><span id="likeIcon">♡</span><small>Like</small></button>
+        <button class="rail-action" id="episodeDrawerButton" type="button"><span>▣</span><small id="episodeRailLabel">Ep.1</small></button>
+        <button class="rail-action" id="moreButton" type="button"><span>•••</span><small>More</small></button>
+    </aside>
+
+    <section class="video-meta">
+        <h1 id="videoTitle">Loading...</h1>
+        <div class="inline-tags" id="videoTags"></div>
+        <p id="videoEpisodeTitle"></p>
+        <button class="episode-summary-button" id="episodeSummaryButton" type="button">
+            <span id="episodeSummaryText">Episode 1</span>
+            <span>⌄</span>
+        </button>
+    </section>
+
+    <section class="custom-progress">
+        <input id="progressRange" type="range" min="0" max="100" value="0" aria-label="Video progress">
+        <button id="speedButton" type="button">1×</button>
+    </section>
+</div>
+
+<div class="sheet-backdrop hidden" id="episodeSheetBackdrop"></div>
+<section class="bottom-sheet hidden" id="episodeSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-heading">
+        <div>
+            <p>EPISODE LIST</p>
+            <h2 id="sheetDramaTitle">Drama</h2>
+        </div>
+        <button class="round-button" id="closeEpisodeSheet" type="button">×</button>
+    </div>
+    <div class="episode-grid" id="episodeGrid"></div>
+</section>
+
+<section class="bottom-sheet hidden" id="moreSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-heading">
+        <div>
+            <p>MORE OPTIONS</p>
+            <h2>Episode actions</h2>
+        </div>
+        <button class="round-button" id="closeMoreSheet" type="button">×</button>
+    </div>
+    <div class="sheet-menu">
+        <button id="shareEpisodeButton" type="button"><span>↗</span><span>Share episode</span><b>›</b></button>
+        <button id="copyLinkButton" type="button"><span>⧉</span><span>Copy link</span><b>›</b></button>
+        <button id="reportButton" type="button"><span>!</span><span>Report content</span><b>›</b></button>
+    </div>
+</section>
+
+<div class="modal-backdrop hidden" id="unlockModal" aria-hidden="true">
+    <section class="modal-card unlock-card">
+        <button class="modal-close" data-close-modal="unlockModal" type="button">×</button>
+        <div class="lock-orbit">✦</div>
+        <p class="modal-kicker">EPISODE UNLOCK DRAW</p>
+        <h2>Unlock & Draw</h2>
+        <p>Spend coins to unlock this episode and receive one collectible story card from this drama's card pool.</p>
+        <div class="unlock-price">
+            <span>Episode cost</span>
+            <strong><span id="unlockCost">10</span> coins</strong>
+        </div>
+        <div class="unlock-balance-note">
+            Available balance: <strong><span id="unlockBalance">0</span> coins</strong>
+        </div>
+        <p class="guest-unlock-note">No login is required in this demo. Unlocks and cards are saved only in this browser.</p>
+        <button class="primary-button full-width-button" id="unlockNowButton" type="button">Spend Coins & Draw</button>
+    </section>
+</div>
+
+<div class="modal-backdrop hidden" id="walletModal" aria-hidden="true">
+    <section class="modal-card wallet-card">
+        <button class="modal-close" data-close-modal="walletModal" type="button">×</button>
+        <p class="modal-kicker">COIN SHOP</p>
+        <h2>Recharge balance</h2>
+        <div class="current-balance">Current balance <strong><span id="walletBalance">0</span> coins</strong></div>
+        <div class="coin-pack-grid" id="coinPackGrid"></div>
+        <p class="fine-print">Payments are simulated. No real transaction is performed.</p>
+    </section>
+</div>
+
+
+<section class="gacha-stage hidden" id="gachaStage" aria-hidden="true">
+    <button class="gacha-skip" id="gachaSkipButton" type="button">Skip</button>
+
+    <div class="gacha-space" aria-hidden="true">
+        <span class="gacha-star star-1"></span>
+        <span class="gacha-star star-2"></span>
+        <span class="gacha-star star-3"></span>
+        <span class="gacha-star star-4"></span>
+        <span class="gacha-star star-5"></span>
+        <span class="gacha-star star-6"></span>
+        <div class="gacha-nebula"></div>
+        <div class="gacha-ring ring-one"></div>
+        <div class="gacha-ring ring-two"></div>
+        <div class="gacha-ring ring-three"></div>
+        <div class="gacha-light-column"></div>
+        <div class="gacha-flash" id="gachaFlash"></div>
+    </div>
+
+    <div class="gacha-intro-copy" id="gachaIntroCopy">
+        <p>STORY RESONANCE</p>
+        <h2>A memory is answering your call</h2>
+        <span>Tap Skip to reveal immediately</span>
+    </div>
+
+    <div class="gacha-card-scene" id="gachaCardScene">
+        <div class="gacha-card" id="gachaCard">
+            <div class="gacha-card-back">
+                <div class="card-back-orbit"></div>
+                <strong>DREAM<br>DRAMA</strong>
+                <span>STORY CARD</span>
+            </div>
+            <article class="gacha-card-front" id="gachaCardFront">
+                <img id="gachaCardImage" src="" alt="Drawn story card">
+                <div class="gacha-card-overlay"></div>
+                <span class="gacha-rarity" id="gachaRarity">SR</span>
+                <span class="gacha-new-badge" id="gachaNewBadge">NEW</span>
+                <div class="gacha-card-copy">
+                    <p id="gachaDramaName">Drama</p>
+                    <h2 id="gachaCardTitle">Story Card</h2>
+                    <blockquote id="gachaCardQuote">A memory from the story.</blockquote>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <div class="gacha-result-panel" id="gachaResultPanel">
+        <p class="gacha-result-kicker" id="gachaResultKicker">CARD OBTAINED</p>
+        <h2 id="gachaResultTitle">Story Card</h2>
+        <p id="gachaDuplicateText">Added to Card Collection.</p>
+        <div class="gacha-actions">
+            <a class="secondary-button" href="cards.html">View Cards</a>
+            <button class="primary-button" id="gachaContinueButton" type="button">Continue Watching</button>
+        </div>
+    </div>
+</section>
+
+<div class="toast" id="globalToast" role="status" aria-live="polite"></div>
+</body>
+</html>
