@@ -424,7 +424,7 @@
         let playbackSpeedIndex = 0;
         const speeds = [1, 1.25, 1.5, 2];
 
-        if (!drama) { window.location.href = "Home.html"; return; }
+        if (!drama) { window.location.href = "index.html"; return; }
 
         const video = document.getElementById("videoPlayer");
         const play = document.getElementById("centerPlay");
@@ -514,7 +514,7 @@
             if (!anyOpen) document.getElementById("episodeSheetBackdrop")?.classList.add("hidden");
         }
 
-        document.getElementById("playerBack")?.addEventListener("click", () => window.history.length > 1 ? window.history.back() : window.location.assign("Home.html"));
+        document.getElementById("playerBack")?.addEventListener("click", () => window.history.length > 1 ? window.history.back() : window.location.assign("index.html"));
         document.getElementById("episodeDrawerButton")?.addEventListener("click", () => openSheet("episodeSheet"));
         document.getElementById("episodeSummaryButton")?.addEventListener("click", () => openSheet("episodeSheet"));
         document.getElementById("closeEpisodeSheet")?.addEventListener("click", () => closeSheet("episodeSheet"));
