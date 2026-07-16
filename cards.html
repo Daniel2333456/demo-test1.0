@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Card Collection - Dream Drama</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="cards">
+<div class="app-shell">
+    <header class="page-header">
+        <a class="round-button" href="profile.html" aria-label="Back to profile">←</a>
+        <div class="header-copy"><p>STORY RESONANCE</p><h1>Card Collection</h1></div>
+        <span class="collection-total" id="cardCollectionTotal">0 / 0</span>
+    </header>
+
+    <main>
+        <section class="card-collection-hero">
+            <p class="section-kicker">COLLECTIBLE MEMORIES</p>
+            <h2>Your Story Cards</h2>
+            <p>Unlock premium episodes to draw cards. Duplicate cards increase their resonance count.</p>
+        </section>
+
+        <section class="card-filter-row" aria-label="Card rarity filters">
+            <button class="card-filter active" type="button" data-card-filter="all">All</button>
+            <button class="card-filter" type="button" data-card-filter="SSR">SSR</button>
+            <button class="card-filter" type="button" data-card-filter="SR">SR</button>
+            <button class="card-filter" type="button" data-card-filter="R">R</button>
+        </section>
+
+        <section class="empty-state hidden" id="cardCollectionEmpty">
+            <div>✦</div>
+            <h2>No cards obtained</h2>
+            <p>Open a locked episode, spend demo coins and complete the draw animation.</p>
+            <a class="primary-link" href="discover.html">Find a drama</a>
+        </section>
+
+        <section class="story-card-grid" id="storyCardGrid" aria-live="polite"></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+        <a class="nav-link" href="Home.html"><span>⌂</span><small>Home</small></a>
+        <a class="nav-link" href="discover.html"><span>◉</span><small>Discover</small></a>
+        <a class="nav-link" href="favorites.html"><span>☆</span><small>Saved</small></a>
+        <a class="nav-link active" href="profile.html"><span>♙</span><small>Profile</small></a>
+    </nav>
+</div>
+<div class="toast" id="globalToast" role="status" aria-live="polite"></div>
+</body>
+</html>
